@@ -7,12 +7,15 @@
   <style>
     :root {
       --bg-dark: #12061c;
-      --card-bg: rgba(36, 11, 56, 0.72);
+      --bg-deep: #090210;
+      --card-bg: rgba(36, 11, 56, 0.76);
+      --card-hover: rgba(54, 15, 82, 0.88);
       --border-pink: rgba(255, 79, 179, 0.42);
       --neon-pink: #ff4fb3;
+      --hot-rose: #ff85cc;
       --neon-cyan: #67f5ff;
       --text-main: #fff5fb;
-      --text-muted: #d9a7c7;
+      --text-muted: #dfb2cf;
     }
 
     * {
@@ -21,116 +24,123 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: var(--text-main);
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(255, 79, 179, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(103, 245, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 18% 12%, rgba(255, 79, 179, 0.24), transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(103, 245, 255, 0.14), transparent 42%),
         linear-gradient(rgba(255, 79, 179, 0.08) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 79, 179, 0.08) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      animation: gridDrift 18s linear infinite;
-      padding: 24px 16px 64px;
+      animation: gridDrift 20s linear infinite;
+      padding: 24px 16px 72px;
     }
 
     @keyframes gridDrift {
-      0% {
-        background-position: 0 0, 0 0, 0 0, 0 0;
-      }
-      100% {
-        background-position: 0 0, 0 0, 36px 36px, 36px 36px;
-      }
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 36px 36px, 36px 36px; }
     }
 
     @keyframes floatSlow {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-7px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 0 14px rgba(255, 79, 179, 0.45), 0 0 28px rgba(255, 79, 179, 0.2);
+        box-shadow: 0 0 16px rgba(255, 79, 179, 0.42), 0 0 34px rgba(255, 79, 179, 0.18);
       }
       50% {
-        box-shadow: 0 0 22px rgba(255, 79, 179, 0.75), 0 0 42px rgba(103, 245, 255, 0.28);
+        box-shadow: 0 0 24px rgba(255, 79, 179, 0.72), 0 0 46px rgba(103, 245, 255, 0.24);
       }
     }
 
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(240%); }
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
     nav {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
+      padding: 10px;
+      border-radius: 999px;
+      background: rgba(18, 6, 28, 0.82);
+      border: 1px solid var(--border-pink);
+      backdrop-filter: blur(12px);
       margin-bottom: 28px;
     }
 
     nav a {
       text-decoration: none;
       color: var(--text-main);
-      font-size: 0.9rem;
-      padding: 8px 14px;
+      font-size: 0.88rem;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-pink);
-      background: rgba(255, 79, 179, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     nav a:hover {
       transform: translateY(-2px);
       color: var(--neon-cyan);
       border-color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(103, 245, 255, 0.35);
+      background: rgba(103, 245, 255, 0.08);
+      box-shadow: 0 0 14px rgba(103, 245, 255, 0.3);
     }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 18px;
-      padding: 32px 24px;
+      gap: 16px;
+      padding: 36px 24px;
       border-radius: 24px;
       background: var(--card-bg);
       border: 1px solid var(--border-pink);
       backdrop-filter: blur(12px);
-      animation: pulseGlow 4s ease-in-out infinite;
+      animation: pulseGlow 4.5s ease-in-out infinite;
       margin-bottom: 24px;
     }
 
-    .avatar-wrap {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-      background: #240b38;
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      height: 36%;
+      background: linear-gradient(to bottom, transparent, rgba(255, 79, 179, 0.08), transparent);
+      animation: scanline 6.5s linear infinite;
+      pointer-events: none;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--neon-cyan);
       background: rgba(103, 245, 255, 0.1);
@@ -139,15 +149,60 @@
       border-radius: 999px;
     }
 
+    .avatar-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--hot-rose));
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--hot-rose);
+      text-shadow: 0 0 12px rgba(255, 79, 179, 0.8);
+    }
+
+    .avatar-inner.no-image img {
+      display: none;
+    }
+
+    .avatar-inner.no-image .avatar-fallback {
+      display: flex;
+    }
+
     h1 {
-      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
       color: #ffffff;
-      text-shadow: 0 0 12px rgba(255, 79, 179, 0.8), 0 0 26px rgba(255, 79, 179, 0.45);
+      text-shadow: 0 0 12px rgba(255, 79, 179, 0.82), 0 0 28px rgba(255, 79, 179, 0.45);
     }
 
     .subtitle {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      max-width: 620px;
     }
 
     .card {
@@ -158,8 +213,8 @@
       margin-bottom: 20px;
       backdrop-filter: blur(10px);
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.25s ease;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .card.visible {
@@ -169,20 +224,24 @@
 
     .card:hover {
       border-color: var(--neon-pink);
+      background: var(--card-hover);
     }
 
     h2 {
       font-size: 1.15rem;
       color: var(--neon-pink);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
     }
 
     p {
       line-height: 1.7;
       color: var(--text-main);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     .cursor {
@@ -195,10 +254,29 @@
       animation: blink 0.9s steps(2, start) infinite;
     }
 
-    @keyframes blink {
-      to {
-        visibility: hidden;
-      }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .sub-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(18, 6, 28, 0.65);
+      border: 1px solid rgba(255, 79, 179, 0.26);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .sub-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--neon-cyan);
+    }
+
+    .sub-box h3 {
+      font-size: 1rem;
+      color: var(--hot-rose);
+      margin-bottom: 6px;
     }
 
     .tags {
@@ -209,18 +287,77 @@
     }
 
     .tag {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 6px 12px;
       border-radius: 8px;
       background: rgba(255, 79, 179, 0.14);
       border: 1px solid rgba(255, 79, 179, 0.35);
       color: #ffd6ee;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .tag:hover {
       transform: translateY(-2px);
       background: rgba(255, 79, 179, 0.26);
+      border-color: var(--neon-cyan);
+    }
+
+    .skill-row {
+      margin-bottom: 14px;
+    }
+
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .skill-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      box-shadow: 0 0 12px rgba(255, 79, 179, 0.55);
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--neon-cyan);
+      text-decoration: none;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-list a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -228,9 +365,15 @@
         animation: none !important;
         transition: none !important;
       }
+      html {
+        scroll-behavior: auto;
+      }
       .card {
         opacity: 1;
         transform: none;
+      }
+      .skill-fill {
+        width: var(--target-width, 70%);
       }
     }
   </style>
@@ -248,8 +391,16 @@
     <header id="home" class="hero">
       <span class="badge">SYS.ONLINE // CYBER_MODE_PINK</span>
       <div class="avatar-wrap">
-        <!-- Replace src with your actual profile image path -->
-        <img src="profile.jpg" alt="Cute profile picture of Kanagambbigai Rajan" />
+        <div id="avatar-box" class="avatar-inner">
+          <!-- Put your exact image path first, e.g., src="kana.jpg" or src="assets/profile.jpg" -->
+          <img
+            id="profile-img"
+            src="profile.jpg"
+            alt="Cute profile picture of Kanagambbigai Rajan"
+            data-fallbacks='["profile.png","kana.jpg","kana.png","images/profile.jpg","images/kana.jpg","assets/profile.jpg"]'
+          />
+          <span class="avatar-fallback" aria-hidden="true">KR</span>
+        </div>
       </div>
       <h1>KANAGAMBBIGAI RAJAN</h1>
       <p class="subtitle">Bachelor of Computer Science (Year 1) • Turning Fresh Ideas Into Code</p>
@@ -270,33 +421,117 @@
 
     <section id="education" class="card">
       <h2>// Education</h2>
-      <p><strong>Bachelor of Computer Science (Year 1)</strong> — Building core foundations in programming, problem solving, and web development.</p>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>Bachelor of Computer Science (Year 1)</h3>
+          <p class="muted">University / Institution Name • Current</p>
+          <p style="margin-top: 8px;">
+            Building core foundations in programming logic, algorithms, problem solving, and modern web interfaces.
+          </p>
+        </div>
+        <div class="sub-box">
+          <h3>Key Focus Areas</h3>
+          <p class="muted">Academic &amp; Self-Paced Modules</p>
+          <div class="tags" style="margin-top: 10px;">
+            <span class="tag">Programming Basics</span>
+            <span class="tag">Web Foundations</span>
+            <span class="tag">Logic &amp; Problem Solving</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="skills" class="card">
       <h2>// Skills &amp; Tech Stack</h2>
-      <p>Add your languages, frameworks, and tools here as you learn them.</p>
-      <div class="tags">
-        <span class="tag">HTML &amp; CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Python</span>
-        <span class="tag">Git &amp; GitHub</span>
+      <div class="skill-row">
+        <div class="skill-header">
+          <span>HTML5 &amp; CSS3 (Responsive &amp; Neon UI)</span>
+          <span class="muted">80%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="80%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header">
+          <span>JavaScript (DOM &amp; Interactive UI)</span>
+          <span class="muted">65%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header">
+          <span>Python (Logic &amp; Scripting)</span>
+          <span class="muted">70%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="70%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header">
+          <span>Git &amp; GitHub Pages</span>
+          <span class="muted">75%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="75%"></div></div>
       </div>
     </section>
 
     <section id="projects" class="card">
       <h2>// Projects</h2>
-      <p>Showcase your mini-apps, class assignments, and creative experiments here with links to live demos or GitHub repos.</p>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h3>Pink Cyber Resume v2</h3>
+          <p class="muted">HTML • CSS • JavaScript</p>
+          <p style="margin-top: 8px;">
+            Interactive neon-pink portfolio with animated grid background, typing intro, and skill meters.
+          </p>
+          <a class="project-link" href="https://kana-0-0.github.io/myresume1/" target="_blank" rel="noopener noreferrer">
+            View Live Portfolio -&gt;
+          </a>
+        </div>
+
+        <div class="sub-box">
+          <h3>Mini Coding &amp; Lab Challenges</h3>
+          <p class="muted">Python • Web Practice</p>
+          <p style="margin-top: 8px;">
+            Replace this card with your first coursework app, calculator, or GitHub repository link as you build new projects.
+          </p>
+          <a class="project-link" href="https://github.com/kana-0-0" target="_blank" rel="noopener noreferrer">
+            Explore GitHub -&gt;
+          </a>
+        </div>
+      </div>
     </section>
 
     <section id="contact" class="card">
       <h2>// Contact</h2>
-      <p>Add your email, GitHub, or LinkedIn links here so collaborators and recruiters can reach you.</p>
+      <p class="muted" style="margin-bottom: 12px;">
+        Open to study collaborations, beginner coding projects, and friendly connections.
+      </p>
+      <ul class="contact-list">
+        <li><strong>GitHub:</strong> <a href="https://github.com/kana-0-0" target="_blank" rel="noopener noreferrer">github.com/kana-0-0</a></li>
+        <li><strong>Portfolio:</strong> <a href="https://kana-0-0.github.io/myresume1/" target="_blank" rel="noopener noreferrer">kana-0-0.github.io/myresume1</a></li>
+        <li><strong>Email:</strong> <span class="muted">Add your email address here (e.g., kana@example.com)</span></li>
+      </ul>
     </section>
   </div>
 
   <script>
-    // Typing effect for the intro bio
+    // Profile image fallback chain so broken links are caught gracefully
+    const imgEl = document.getElementById("profile-img");
+    const avatarBox = document.getElementById("avatar-box");
+    const fallbacks = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+    let fallbackIndex = 0;
+
+    imgEl.addEventListener("error", () => {
+      if (fallbackIndex < fallbacks.length) {
+        imgEl.src = fallbacks[fallbackIndex++];
+      } else {
+        avatarBox.classList.add("no-image");
+      }
+    });
+
+    // Typewriter intro bio
     const bioText =
       "Hello and welcome to my bright little corner of the web! I'm a Year 1 Computer Science student who loves turning fresh ideas into real projects, learning new tech tricks, and keeping things cheerful along the way.";
     const target = document.getElementById("typed-bio");
@@ -316,13 +551,16 @@
       typeNextChar();
     }
 
-    // Smooth scroll-reveal for cards
+    // Scroll reveal for cards + animated skill progress bars
     const cards = document.querySelectorAll(".card");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            entry.target.querySelectorAll(".skill-fill").forEach((bar) => {
+              bar.style.width = bar.getAttribute("data-width");
+            });
             observer.unobserve(entry.target);
           }
         });
